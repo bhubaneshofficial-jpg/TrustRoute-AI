@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #b4abff;
+}
+
+header {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.weather-card {
+  position: relative;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #4a90e2;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.weather-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.weather-content h2 {
+  margin: 0 0 10px 0;
+  font-size: 30px;
+}
+
+.weather-content p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Monthly insurance circle */
+.plan {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 15px;
+}
+
+.plan svg {
+  transform: rotate(-90deg);
+}
+
+.bg-circle {
+  fill: none;
+  stroke: #e6e6e6;
+  stroke-width: 12;
+}
+
+.progress-circle {
+  fill: none;
+  stroke: #27ae60;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 339.29;
+  stroke-dashoffset: 339.29;
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.circle-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  transform: translateY(2px);
+}
+
+.circle-label span {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.circle-label small {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.plan-note {
+  color: #444;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Optional background classes */
+.rain-bg {
+  background-image: url("rainfallimage.jpg");
+}
+
+.pollution-bg {
+  background-image: url("pollutionimage.jpg");
+}
+
+.curfew-bg {
+  background-image: url("curfewimage.jpg");
+}
+
+.outage-bg {
+  background-image: url("blackoutimage.jpg");
+}
+
+.clear-bg {
+  background: linear-gradient(to right, #4facfe, #00c6ff);
+}
+
+@media (max-width: 600px) {
+  .weather-content h2 {
+    font-size: 24px;
+  }
+
+  .weather-content p {
+    font-size: 17px;
+  }
+}

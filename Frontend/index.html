@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustRoute-AI | Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #d7ccff, #b7abff);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: #f7f7f7;
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        .card h2 {
+            color: #22364d;
+            margin-bottom: 14px;
+            font-size: 24px;
+        }
+
+        .card p {
+            font-size: 18px;
+            color: #1f2d3d;
+            line-height: 1.8;
+        }
+
+        .weather-card {
+            position: relative;
+            height: 360px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.28);
+        }
+
+        .weather-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .weather-content h2 {
+            font-size: 46px;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .weather-content p {
+            font-size: 22px;
+            color: #f2f2f2;
+        }
+
+        .pollution-bg {
+            background-image: url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=80');
+        }
+
+        .rain-bg {
+            background-image: url('https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1400&q=80');
+        }
+
+        .curfew-bg {
+            background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80');
+        }
+
+        .outage-bg {
+            background-image: url('https://images.unsplash.com/photo-1497436072909-f5e4be8f4d0b?auto=format&fit=crop&w=1400&q=80');
+        }
+
+        .clear-bg {
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80');
+        }
+
+        .plan {
+            position: relative;
+            width: 140px;
+            margin: 20px auto;
+        }
+
+        svg {
+            transform: rotate(-90deg);
+        }
+
+        .bg-circle {
+            fill: none;
+            stroke: #e5e7eb;
+            stroke-width: 10;
+        }
+
+        .progress-circle {
+            fill: none;
+            stroke: #28a745;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 339.29;
+            stroke-dashoffset: 339.29;
+            transition: stroke-dashoffset 0.6s ease;
+        }
+
+        .circle-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #22364d;
+            width: 100%;
+        }
+
+        .circle-label span {
+            display: block;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .circle-label small {
+            font-size: 13px;
+            color: #5f6d7c;
+        }
+
+        .plan-note {
+            color: #526273;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .weather-content h2 {
+                font-size: 30px;
+            }
+
+            .weather-content p {
+                font-size: 18px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2 id="userName">Guest User</h2>
+            <p id="userPlatform">Delivery Platform</p>
+        </div>
+
+        <div class="weather-card clear-bg" id="weatherCard">
+            <div class="overlay"></div>
+            <div class="weather-content">
+                <h2 id="location">Detecting location...</h2>
+                <p id="condition">Checking live conditions...</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Dashboard</h2>
+            <p><strong>Trust Score:</strong> <span id="trustScore">Calculating...</span></p>
+            <p><strong>Plan:</strong> <span id="planName">Not Selected</span></p>
+            <p><strong>Weekly Coverage:</strong> ₹<span id="planCoverage">0</span></p>
+            <p><strong>Status:</strong> <span id="coverageStatus">Inactive</span></p>
+            <p id="lossText"><strong>Loss:</strong> ₹0</p>
+            <p id="payoutText"><strong>Payout:</strong> ₹0</p>
+        </div>
+
+        <div class="card">
+            <h2>AI Risk & Fraud Detection</h2>
+            <p><strong>Fraud Risk:</strong> <span id="fraudStatus">Checking...</span></p>
+            <p><strong>Claim Decision:</strong> <span id="claimDecision">Analyzing...</span></p>
+        </div>
+
+        <div class="card">
+            <h2>Monthly Insurance Progress</h2>
+            <div class="plan">
+                <svg width="140" height="140">
+                    <circle cx="70" cy="70" r="54" class="bg-circle"></circle>
+                    <circle cx="70" cy="70" r="54" class="progress-circle" id="progressCircle"></circle>
+                </svg>
+
+                <div class="circle-label">
+                    <span id="weekLabel">Week 1/4</span>
+                    <small id="premiumLabel">₹0/week</small>
+                </div>
+            </div>
+            <p class="plan-note">
+                When all 4 weeks are completed, this month’s coverage cycle is complete.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustRoute-AI | Choose Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #d9ceff, #b7abff);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .top-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 28px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .top-card h1 {
+            color: #22364d;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .top-card p {
+            color: #5f6d7c;
+            font-size: 17px;
+        }
+
+        .user-summary {
+            margin-top: 16px;
+            font-size: 16px;
+            color: #1f2d3d;
+            font-weight: 700;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 22px;
+            padding: 26px 22px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+        }
+
+        .plan-card.popular {
+            border-color: #28a745;
+        }
+
+        .plan-card.premium {
+            border-color: #f39c12;
+        }
+
+        .tag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #edf7ff;
+            color: #1f7ca8;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 999px;
+        }
+
+        .tag.green {
+            background: #ebfff0;
+            color: #1f8f45;
+        }
+
+        .tag.gold {
+            background: #fff5dd;
+            color: #b9770e;
+        }
+
+        .plan-name {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1f2d3d;
+            margin-bottom: 12px;
+            margin-top: 18px;
+        }
+
+        .price {
+            font-size: 34px;
+            font-weight: 800;
+            color: #22364d;
+            margin-bottom: 5px;
+        }
+
+        .price small {
+            font-size: 15px;
+            color: #5f6d7c;
+            font-weight: 600;
+        }
+
+        .coverage {
+            margin-top: 12px;
+            margin-bottom: 20px;
+            color: #2b3f52;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+            color: #526273;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .choose-btn {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            background: linear-gradient(135deg, #22364d, #1f7ca8);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .purchase-box {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            margin-top: 30px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            display: none;
+        }
+
+        .purchase-box.active {
+            display: block;
+        }
+
+        .purchase-box h2 {
+            color: #1f2d3d;
+            margin-bottom: 14px;
+            font-size: 30px;
+        }
+
+        .purchase-details {
+            color: #445566;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .pay-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 24px;
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #eafff1;
+            color: #157347;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1100px) {
+            .plans-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-card h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-card">
+            <h1>Choose Your Weekly Protection Plan</h1>
+            <p>Flexible, affordable plans for gig workers facing rain, pollution, curfews, and outages.</p>
+            <div class="user-summary" id="userSummary">Loading user details...</div>
+        </div>
+
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="plan-name">Basic</div>
+                <div class="price">₹29 <small>/ week</small></div>
+                <div class="coverage">Coverage up to ₹1500/week</div>
+                <ul class="features">
+                    <li>✔ Best for light weekly protection</li>
+                    <li>✔ Covers moderate income loss</li>
+                    <li>✔ Suitable for low-risk zones</li>
+                </ul>
+                <button class="choose-btn" onclick="selectPlan('Basic', 29, 1500)">Choose Basic</button>
+            </div>
+
+            <div class="plan-card popular">
+                <div class="tag green">Most Popular</div>
+                <div class="plan-name">Standard</div>
+                <div class="price">₹49 <small>/ week</small></div>
+                <div class="coverage">Coverage up to ₹2500/week</div>
+                <ul class="features">
+                    <li>✔ Balanced cost and protection</li>
+                    <li>✔ Great for regular delivery workers</li>
+                    <li>✔ Ideal for medium-risk zones</li>
+                </ul>
+                <button class="choose-btn" onclick="selectPlan('Standard', 49, 2500)">Choose Standard</button>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-name">Platinum</div>
+                <div class="price">₹79 <small>/ week</small></div>
+                <div class="coverage">Coverage up to ₹4000/week</div>
+                <ul class="features">
+                    <li>✔ Higher payout security</li>
+                    <li>✔ Better for variable earnings</li>
+                    <li>✔ Suitable for high-risk disruption areas</li>
+                </ul>
+                <button class="choose-btn" onclick="selectPlan('Platinum', 79, 4000)">Choose Platinum</button>
+            </div>
+
+            <div class="plan-card premium">
+                <div class="tag gold">Premium</div>
+                <div class="plan-name">Diamond</div>
+                <div class="price">₹99 <small>/ week</small></div>
+                <div class="coverage">Coverage up to ₹5000/week</div>
+                <ul class="features">
+                    <li>✔ Maximum protection plan</li>
+                    <li>✔ Best for full-time gig workers</li>
+                    <li>✔ Highest weekly payout support</li>
+                </ul>
+                <button class="choose-btn" onclick="selectPlan('Diamond', 99, 5000)">Choose Diamond</button>
+            </div>
+        </div>
+
+        <div class="purchase-box" id="purchaseBox">
+            <h2>Activate Your Coverage</h2>
+            <div class="purchase-details" id="purchaseDetails"></div>
+            <button class="pay-btn" onclick="completePayment()">Pay & Activate</button>
+            <div class="success-message" id="successMessage">
+                Payment successful. Your weekly insurance coverage is now active.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const userData = JSON.parse(localStorage.getItem("trustrouteUser"));
+        const userSummary = document.getElementById("userSummary");
+        const purchaseBox = document.getElementById("purchaseBox");
+        const purchaseDetails = document.getElementById("purchaseDetails");
+        const successMessage = document.getElementById("successMessage");
+
+        if (userData) {
+            userSummary.innerText = `${userData.name} • ${userData.platform} • ${userData.city}`;
+        } else {
+            userSummary.innerText = "No user found. Please register first.";
+        }
+
+        function selectPlan(planName, amount, coverage) {
+            const selectedPlan = {
+                name: planName,
+                amount: amount,
+                coverage: coverage
+            };
+
+            localStorage.setItem("selectedPlan", JSON.stringify(selectedPlan));
+            purchaseBox.classList.add("active");
+            purchaseDetails.innerHTML = `
+                <strong>Selected Plan:</strong> ${planName}<br>
+                <strong>Weekly Premium:</strong> ₹${amount}<br>
+                <strong>Weekly Protection Limit:</strong> ₹${coverage}<br>
+                <strong>Status:</strong> Ready for activation
+            `;
+            purchaseBox.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function completePayment() {
+            const selectedPlan = JSON.parse(localStorage.getItem("selectedPlan"));
+            if (!selectedPlan) return;
+
+            localStorage.setItem("coverageActive", "true");
+            successMessage.style.display = "block";
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

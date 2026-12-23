@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustRoute-AI | Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6c71fa, #bcb1ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1050px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 650px;
+        }
+
+        .left-panel {
+            background: linear-gradient(135deg, #22364d, #1f7ca8);
+            color: white;
+            padding: 60px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #e5edf8;
+            margin-bottom: 28px;
+        }
+
+        .features {
+            display: grid;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .right-panel {
+            padding: 40px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #e9eef5;
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #1e6f96;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+            color: #1f2d3d;
+        }
+
+        .subtext {
+            color: #5f6c7b;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        form {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        form.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #304254;
+            margin-bottom: 7px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6dee8;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #2c8cb8;
+            box-shadow: 0 0 0 3px rgba(44, 140, 184, 0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1f7ca8, #22364d);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.95;
+        }
+
+        .success-box {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #e8fff1;
+            color: #157347;
+            font-size: 14px;
+            display: none;
+        }
+
+        .note {
+            margin-top: 14px;
+            font-size: 12px;
+            color: #738190;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 35px 25px;
+            }
+
+            .right-panel {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="left-panel">
+            <div class="brand">TrustRoute-AI</div>
+            <div class="tagline">
+                Protect your weekly income with AI-powered parametric insurance built for gig workers.
+            </div>
+            <div class="features">
+                <div class="feature">📍 Live disruption detection based on your location</div>
+                <div class="feature">🧠 AI-assisted payout recommendation and trust scoring</div>
+                <div class="feature">🛡️ Fraud-aware insurance protection for genuine workers</div>
+                <div class="feature">💸 Weekly plans tailored for delivery partners</div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="form-box">
+                <div class="tabs">
+                    <button class="tab-btn active" id="loginTab" type="button">Login</button>
+                    <button class="tab-btn" id="registerTab" type="button">Register</button>
+                </div>
+
+                <h2 id="formTitle">Welcome Back</h2>
+                <p class="subtext" id="formSubtext">Login to continue your protected coverage journey.</p>
+
+                <form id="loginForm" class="active">
+                    <div class="input-group">
+                        <label>Email or Phone</label>
+                        <input type="text" id="loginIdentifier" placeholder="Enter email or phone number" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required />
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                    <div class="success-box" id="loginSuccess">Login successful. Redirecting to plans...</div>
+                </form>
+
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter your full name" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="regPhone" placeholder="Enter phone number" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Email ID</label>
+                        <input type="email" id="regEmail" placeholder="Enter email address" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Delivery Platform</label>
+                        <select id="regPlatform" required>
+                            <option value="">Select platform</option>
+                            <option value="Zomato">Zomato</option>
+                            <option value="Swiggy">Swiggy</option>
+                            <option value="Blinkit">Blinkit</option>
+                            <option value="Zepto">Zepto</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Work City / Zone</label>
+                        <input type="text" id="regCity" placeholder="Enter your city or zone" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Average Weekly Income</label>
+                        <input type="number" id="regIncome" placeholder="Example: 5000" />
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" placeholder="Create password" required />
+                    </div>
+                    <button type="submit" class="submit-btn">Create Account</button>
+                    <div class="success-box" id="registerSuccess">Account created successfully. Redirecting to plans...</div>
+                </form>
+
+                <p class="note">
+                    This is a demo prototype. User details are stored in browser localStorage.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginTab = document.getElementById("loginTab");
+        const registerTab = document.getElementById("registerTab");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const formTitle = document.getElementById("formTitle");
+        const formSubtext = document.getElementById("formSubtext");
+
+        loginTab.addEventListener("click", () => {
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+            loginForm.classList.add("active");
+            registerForm.classList.remove("active");
+            formTitle.innerText = "Welcome Back";
+            formSubtext.innerText = "Login to continue your protected coverage journey.";
+        });
+
+        registerTab.addEventListener("click", () => {
+            registerTab.classList.add("active");
+            loginTab.classList.remove("active");
+            registerForm.classList.add("active");
+            loginForm.classList.remove("active");
+            formTitle.innerText = "Create Account";
+            formSubtext.innerText = "Register as a gig worker and activate your weekly income protection.";
+        });
+
+        registerForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const userData = {
+                name: document.getElementById("regName").value,
+                phone: document.getElementById("regPhone").value,
+                email: document.getElementById("regEmail").value,
+                platform: document.getElementById("regPlatform").value,
+                city: document.getElementById("regCity").value,
+                income: parseInt(document.getElementById("regIncome").value) || 3000,
+                password: document.getElementById("regPassword").value
+            };
+
+            localStorage.setItem("trustrouteUser", JSON.stringify(userData));
+            document.getElementById("registerSuccess").style.display = "block";
+
+            setTimeout(() => {
+                window.location.href = "plans.html";
+            }, 1200);
+        });
+
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const savedUser = JSON.parse(localStorage.getItem("trustrouteUser"));
+            const identifier = document.getElementById("loginIdentifier").value;
+            const password = document.getElementById("loginPassword").value;
+
+            if (
+                savedUser &&
+                (identifier === savedUser.email || identifier === savedUser.phone) &&
+                password === savedUser.password
+            ) {
+                document.getElementById("loginSuccess").style.display = "block";
+
+                setTimeout(() => {
+                    window.location.href = "plans.html";
+                }, 1200);
+            } else {
+                alert("Invalid login details. Please register first or check your credentials.");
+            }
+        });
+    </script>
+</body>
+</html>
